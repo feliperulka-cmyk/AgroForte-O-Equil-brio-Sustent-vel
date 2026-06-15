@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte: O Equilíbrio Sustentável</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿 AgroForte</div>
+        <nav>
+            <a href="#jogo-container">Simulador</a>
+            <a href="#conquistas">Conquistas</a>
+            <a href="#auditoria">Histórico</a>
+            <a href="#IA">Auditoria IA</a>
+        </nav>
+        <button id="btn-tema" onclick="alternarTema()">🌙 Modo Noite</button>
+    </header>
+
+    <section class="hero-secao">
+        <h1>AgroForte: O Equilíbrio Sustentável</h1>
+        <p>Gerencie uma propriedade rural em tempo real. Equilibre a força da produção com tecnologias de mitigação ambiental avançadas.</p>
+        <button onclick="scrollPara('#jogo-container')">🕹️ Iniciar Painel de Comando</button>
+    </section>
+
+    <main id="jogo-container" class="container-principal">
+        
+        <section class="card-conteudo">
+            <h2>📊 Telemetria do Ecossistema em Tempo Real</h2>
+            <p class="instrucao">A atividade agrícola gera emissões automáticas. Use as tecnologias sustentáveis para conter o avanço dos gases.</p>
+            
+            <div class="status-jogo-grid">
+                <div class="subcard-status">
+                    <h4>Emissões Totais</h4>
+                    <span id="txt-emissao" class="valor-alarme">0 kg</span>
+                </div>
+                <div class="subcard-status">
+                    <h4>Carbono Fixado</h4>
+                    <span id="txt-mitigado" class="valor-sucesso">0 kg</span>
+                </div>
+                <div class="subcard-status">
+                    <h4>Balanço Líquido</h4>
+                    <span id="txt-balanco">0 kg</span>
+                </div>
+            </div>
+
+            <div class="container-barras-jogo">
+                <div class="barra-bloco">
+                    <div class="barra-rotulo">⚠️ Saturação de Gases Estufa: <b id="lbl-poluicao">0%</b></div>
+                    <div class="barra-fundo-jogo">
+                        <div id="barra-poluicao" class="preenchimento-barra bg-perigo"></div>
+                    </div>
+                </div>
+
+                <div class="barra-bloco" style="margin-top: 15px;">
+                    <div class="barra-rotulo">🌱 Índice de Neutralidade Ecológica: <b id="lbl-neutralidade">0%</b></div>
+                    <div class="barra-fundo-jogo">
+                        <div id="barra-neutralidade" class="preenchimento-barra bg-sucesso"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tela-status-jogo" class="alerta-jogo status-rodando">
+                🚜 Ciclo ativo: Maquinário operando e gerando alimentos...
+            </div>
+            
+            <button id="btn-reiniciar" class="btn-reiniciar" onclick="reiniciarJogo()" style="display: none;">🔄 Reiniciar Simulação</button>
+        </section>
+
+        <section class="card-conteudo">
+            <h2>🛠️ Matriz Tecnológica de Mitigação</h2>
+            <p class="instrucao">Ative os sistemas de bioeconomia e manejo conservacionista para neutralizar o impacto:</p>
+            
+            <div class="botoes-acoes-jogo">
+                <button id="btn-act1" onclick="jogarAcao('arvore')">🌳 Reflorestamento Dinâmico (-40 kg CO₂)</button>
+                <button id="btn-act2" onclick="jogarAcao('solar')">☀️ Eletrificação Fotovoltaica (-30 kg CO₂)</button>
+                <button id="btn-act3" onclick="jogarAcao('direto')">🌾 Sistema de Plantio Direto (-25 kg CO₂)</button>
+                <button id="btn-act4" onclick="jogarAcao('biogas')">🔋 Biodigestor Automatizado (-50 kg CO₂)</button>
+            </div>
+
+            <div class="score-box">
+                Score Ambiental: <span id="txt-score">0 pts</span>
+            </div>
+        </section>
+    </main>
+
+    <section id="conquistas" class="auditoria-secao">
+        <div class="card-conteudo">
+            <h2>🏅 Certificações e Conquistas Alcançadas</h2>
+            <p class="instrucao">Atinja metas de sustentabilidade durante o jogo para desbloquear as chaves de ouro:</p>
+            <div class="grid-medalhas">
+                <div id="med-bronze" class="medalha bloqueada">🥉 Eco-Iniciante <small>(100kg fixados)</small></div>
+                <div id="med-prata" class="medalha bloqueada">🥈 Defensor do Solo <small>(250kg fixados)</small></div>
+                <div id="med-ouro" class="medalha bloqueada">🥇 Herói do Carbono Zero <small>(Vitória)</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="auditoria" class="auditoria-secao">
+        <div class="card-conteudo">
+            <h2>📋 Ledger de Auditoria Técnica (Logs)</h2>
+            <p class="instrucao">Histórico das decisões operacionais e ambientais executadas na safra:</p>
+            <div id="lista-historico" class="caixa-historico">
+                <div class="item-historico vazio">Aguardando inicialização dos sistemas...</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="IA" class="ia-secao">
+        <h2>🤖 Relatório Analítico da IA Rural</h2>
+        <div id="ia-resposta" class="ia-caixa">
+            Análise preditiva em espera. Execute ações na fazenda para iniciar a avaliação computacional do balanço biológico.
+        </div>
+    </section>
+
+    <footer>
+        <h3>Concurso Agrinho 2026</h3>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Tema: "Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
